@@ -1,0 +1,38 @@
+import telebot
+from telebot import types
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+token = os.getenv('BOT-TOKEN')
+bot = telebot.TeleBot(token)
+
+
+@bot.message_handler(commands = ['start'])
+def url(message):
+    markup = types.InlineKeyboardMarkup()
+    btn1 = types.InlineKeyboardButton(text='бебебе')
+    markup.add(btn1)
+    bot.send_message(message.from_user.id, "Вы уже заказывали у нас мебель или только планируете? ", reply_markup = markup)
+
+
+@bot.message_handler(commands = ['bebra'])
+def bebe(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True, row_width = 3)
+    btn1 = types.KeyboardButton("Бебебе типо")
+    btn2 = types.KeyboardButton("Прикинь вторая кнопка")
+    markup.add(btn1, btn2)
+    bot.send_message(message.from_user.id, "Жесткая кнопка чекай:", reply_markup = markup)
+
+
+@bot.message_handler(content_types=['text'])
+def get_text_messages(message):
+
+
+    if message.text == 'Бебебе типо':
+        bot.send_message(message.from_user.id, "Ты че на кнопку нажал???")
+
+
+
+    # ⚠️ ВАЖНО: Добавьте эту строку для запуска бота
+bot.infinity_polling()  # или bot.polling()
